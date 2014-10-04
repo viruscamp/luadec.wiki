@@ -4,7 +4,7 @@ https://github.com/mlnlover11/LuaAssemblyTools
 * ChunkSpy: a Lua 5 binary chunk disassembler  
 http://chunkspy.luaforge.net/
 
-* ilua
+* ilua  
 https://github.com/ilua/ilua
 
 * Co0kieMonster's LuaTool 1.2  
