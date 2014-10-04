@@ -24,7 +24,7 @@ http://bbs.pediy.com/showthread.php?t=186530
 
 * 【原创】用LuaDec逆回LUA脚本内容  
 http://bbs.pediy.com/showthread.php?t=90963  
-hook luaV_execute luaD_precall
+hook luaV_execute luaD_precall ， 直接拿到 Proto* 扔给 luadec
 
 * 【原创】逆个 用了lua的程序  
 http://bbs.pediy.com/showthread.php?t=95765  
