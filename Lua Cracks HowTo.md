@@ -1,13 +1,13 @@
 ## 0. 总纲
-    lua源文件--obfuscate-->lua源文件(混淆后)--compile-->luac文件(带调试用的变量名和行号)--strip-->luac文件(不带调试信息)
-    lua/luac--加密/打包-->数据文件
+lua源文件--obfuscate-->lua源文件(混淆后)--compile-->luac文件(带调试用的变量名和行号)--strip-->luac文件(不带调试信息)
+lua/luac--加密/打包-->数据文件
 
-    数据文件--解包/解密-->lua/luac-->lua虚拟机
+数据文件--解包/解密-->lua/luac-->lua虚拟机
 ## 1. 跟踪，脱壳，解包，解密，获得 luac
-    追 luaL_loadbuffer luaL_loadfile lua_load 应该可以找到 解密函数。  
-    hook 这3个函数，导出解密后的数据，直接就是 luac 文件。如果没编译甚至是 lua源文件。
+追 luaL_loadbuffer luaL_loadfile lua_load 应该可以找到 解密函数。  
+hook 这3个函数，导出解密后的数据，直接就是 luac 文件。如果没编译甚至是 lua源文件。
 
-    hook luaV_execute 可以拿到 Proto* ，想办法用 luaU_dump 导出。luaD_precall 应该没必要搞。
+hook luaV_execute 可以拿到 Proto* ，想办法用 luaU_dump 导出。luaD_precall 应该没必要搞。
 ## 2. 非标准 luac 处理
 * hook 进去，生成一个 luac 文件用于对比，分析格式  
     想办法执行下面的代码，编译 allopcodes.lua 并导出， 与标准 lua 编译相同源文件生成的进行对比。
