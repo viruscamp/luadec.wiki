@@ -63,7 +63,7 @@ luaconf.h
   l_mathop(x) to (x##f)  
   lua_str2number to use strtof  
 
-### 3. bad opcode OpCode 重定义
+### 3. bad code OpCode 重定义
 改有 "ORDER OP" 的地方
 ```c
 /* grep "ORDER OP" if you change these enums */
