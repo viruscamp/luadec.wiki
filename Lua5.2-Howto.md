@@ -11,7 +11,7 @@ a --> _ENV.a
 - OP_CLOSE
 
 - Proto.nups
-TString* Proto.upvalues --> Upvaldesc Proto.upvalues
+TString** Proto.upvalues --> Upvaldesc* Proto.upvalues
 
 #if LUA_VERSION_NUM == 501
 	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n, t)
