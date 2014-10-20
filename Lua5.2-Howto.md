@@ -8,27 +8,34 @@ a --> _ENV.a
 + OP_LOADKX
 + OP_EXTRAARG
 
-- OP_CLOSE
+- OP_CLOSE,/*	A	close all upvalues >= R(A)	*/
+* OP_JMP,/*	A sBx	pc+=sBx; if (A) close all upvalues >= R(A-1)	*/
+
+- OP_LOADNIL,/*	A B	R(A) := ... := R(B) := nil			*/
++ OP_LOADNIL,/*	A B	R(A), R(A+1), ..., R(A+B) := nil		*/
+
+- OP_TFORLOOP,/*	A C	R(A+3), ... ,R(A+2+C) := R(A)(R(A+1), R(A+2)); 
+                        if R(A+3) ~= nil then R(A+2)=R(A+3) else pc++	*/
++ OP_TFORCALL,/*	A C	R(A+3), ... ,R(A+2+C) := R(A)(R(A+1), R(A+2));	*/
++ OP_TFORLOOP,/*	A sBx	if R(A+1) ~= nil then { R(A)=R(A+1); pc += sBx }*/
+
 
 - Proto.nups
 TString** Proto.upvalues --> Upvaldesc* Proto.upvalues
 
 #if LUA_VERSION_NUM == 501
+	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n, t)
+
+	#define UPVAL_TYPE TString*
 	#define NUPS(f) (f->nups)
 	#define UPVAL_NAME(f, r) (f->upvalues[r])
-	#define luadec_newupvalues(L, n) luaM_newvector(L, n, TString*);
-	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n, t)
 #endif
 #if LUA_VERSION_NUM == 502
+	#define lua_open()	luaL_newstate()
+	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n)
+
+	#define UPVAL_TYPE Upvaldesc
 	#define NUPS(f) (f->sizeupvalues)
 	#define UPVAL_NAME(f, r) (f->upvalues[r].name)
-	#define luadec_newupvalues(L, n) luaM_newvector(L, n, Upvaldesc);
-	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n)
-#endif
-
-#if LUA_VERSION_NUM == 502
-	#define OP_GETGLOBAL OP_GETTABUP
-	#define OP_SETGLOBAL OP_SETTABUP
-	#define OP_CLOSE -1
 #endif
 ```
