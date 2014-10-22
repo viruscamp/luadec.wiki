@@ -4,8 +4,10 @@ There is always a upvalue _ENV
 OP_GETGLOBAL --> OP_GETTABUP
 OP_SETGLOBAL --> OP_SETTABUP
 a --> _ENV.a
-_ENV is a upval, the top level function only one upval _ENV, other function's _ENV links to top one by one.
-_ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，其他函数的 _ENV 逐层向上指到顶层。
+_ENV is a upval, the top level function only one upval _ENV,
+ other function's _ENV links to top one by one.
+_ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，
+其他函数的 _ENV 逐层向上指到顶层。
 
 
 + OP_LOADKX
@@ -22,8 +24,10 @@ _ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，其他函数的 _
 + OP_TFORCALL,/*	A C	R(A+3), ... ,R(A+2+C) := R(A)(R(A+1), R(A+2));	*/
 + OP_TFORLOOP,/*	A sBx	if R(A+1) ~= nil then { R(A)=R(A+1); pc += sBx }*/
 
-OP_CLOSURE will not be followed by OP_MOVE or OP_GETUPVALUE, use Proto.upvalues.instack and Proto.upvalues.idx
-OP_CLOSURE 后面不会再有设置 upval 的 OP_MOVE or OP_GETUPVALUE 了，现在用 Proto.upvalues.instack and Proto.upvalues.idx 来取代
+OP_CLOSURE will not be followed by OP_MOVE or OP_GETUPVALUE, 
+use Proto.upvalues.instack and Proto.upvalues.idx
+OP_CLOSURE 后面不会再有设置 upval 的 OP_MOVE or OP_GETUPVALUE 了，
+现在用 Proto.upvalues.instack and Proto.upvalues.idx 来取代。
 
 - Proto.nups
 TString** Proto.upvalues --> Upvaldesc* Proto.upvalues
