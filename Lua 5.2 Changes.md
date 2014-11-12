@@ -1,18 +1,20 @@
-There is always a upvalue _ENV
-
++ upval _ENV instead of _G  
+_ENV is a upval, the top level function has only one upval _ENV, other function's _ENV links to top one by one.  
+_ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，其他函数的 _ENV 逐层向上指到顶层。  
 ```c
 OP_GETGLOBAL --> OP_GETTABUP
 OP_SETGLOBAL --> OP_SETTABUP
 a --> _ENV.a
-_ENV is a upval, the top level function only one upval _ENV,
- other function's _ENV links to top one by one.
-_ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，
-其他函数的 _ENV 逐层向上指到顶层。
+```
 
++ new operators  
+```c
+OP_LOADKX,/*	A 	R(A) := Kst(extra arg)				*/
+OP_EXTRAARG/*	Ax	extra (larger) argument for previous opcode	*/
+```
 
-+ OP_LOADKX
-+ OP_EXTRAARG
-
++ changed operators  
+```c
 - OP_CLOSE,/*	A	close all upvalues >= R(A)	*/
 * OP_JMP,/*	A sBx	pc+=sBx; if (A) close all upvalues >= R(A-1)	*/
 
@@ -23,15 +25,17 @@ _ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，
                         if R(A+3) ~= nil then R(A+2)=R(A+3) else pc++	*/
 + OP_TFORCALL,/*	A C	R(A+3), ... ,R(A+2+C) := R(A)(R(A+1), R(A+2));	*/
 + OP_TFORLOOP,/*	A sBx	if R(A+1) ~= nil then { R(A)=R(A+1); pc += sBx }*/
+```
 
-OP_CLOSURE will not be followed by OP_MOVE or OP_GETUPVALUE, 
-use Proto.upvalues.instack and Proto.upvalues.idx
-OP_CLOSURE 后面不会再有设置 upval 的 OP_MOVE or OP_GETUPVALUE 了，
-现在用 Proto.upvalues.instack and Proto.upvalues.idx 来取代。
-
++ Proto.upvalues  
+```c
 - Proto.nups
 TString** Proto.upvalues --> Upvaldesc* Proto.upvalues
+```
+OP_CLOSURE will not be followed by OP_MOVE or OP_GETUPVALUE, use Proto.upvalues.instack and Proto.upvalues.idx  
+OP_CLOSURE 后面不会再有设置 upval 的 OP_MOVE or OP_GETUPVALUE 了，现在用 Proto.upvalues.instack 和 Proto.upvalues.idx 来取代。  
 
+```c
 #if LUA_VERSION_NUM == 501
 	#define luadec_freearray(L, b, n, t) luaM_freearray(L, b, n, t)
 
