@@ -45,12 +45,13 @@ luadec -pn test.lua
 * -fn decompile only specific nested function  
     luadec -fn 0_1 test.lua  
 * -ns donot process sub functions  
-    luadec -ns -fn 1 test.lua  
+    luadec -ns -fn 0_1 test.lua  
 * -fc perform a instruction-by-instruction compare for each function  
     luadec -fc test.lua  
-output like:  
+outputs:  
 -- function check pass 0  
--- function check fail 0_0 :  different code size; sizecode org: 66, decompiled: 67, same: 47;   
+-- function check fail 0_0 : cannot compile  
+-- function check fail 0_1 :  different code size; sizecode org: 66, decompiled: 67, same: 47;   
 
 There are some more options, usually for debug purposes, or for cases where the built in local guesser guesses wrong.
 Use -h to get a complete list of usable parameters
