@@ -52,3 +52,18 @@ OP_CLOSURE 后面不会再有设置 upval 的 OP_MOVE or OP_GETUPVALUE 了，现
 	#define UPVAL_NAME(f, r) (f->upvalues[r].name)
 #endif
 ```
+
++ no nil optimizations for locals defined at start of a function
+```lua
+5.1 with nil optimizations
+>local a,b,c; local d=3;
+[1] loadk      3   0        ; R3 := 3
+[2] return     0   1        ; return
+```
+```lua
+5.2 and 5.3 without nil optimizations
+>local a,b,c; local d=3;
+[1] loadnil   0   2        ; R0 to R2 := nil
+[2] loadk     3   0        ; R3 := K0(=3)
+[3] return    0   1        ; return
+```
