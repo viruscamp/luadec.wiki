@@ -1,3 +1,12 @@
++ string subtypes different in versions    
+5.2.0 does not have LUA_TSHRSTR and LUA_TLNGSTR    
+but 5.2.1 and newer version of 5.2 all have defined these.    
+```c
+/* Variant tags for strings */
+#define LUA_TSHRSTR (LUA_TSTRING | (0 << 4))  /* short strings */
+#define LUA_TLNGSTR (LUA_TSTRING | (1 << 4))  /* long strings */
+```
+
 + upval _ENV instead of _G  
 _ENV is a upval, the top level function has only one upval _ENV, other function's _ENV links to top one by one.  
 _ENV 是 upval ，顶层函数有且只有一个 upval _ENV ，其他函数的 _ENV 逐层向上指到顶层。  
