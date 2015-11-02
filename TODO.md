@@ -5,8 +5,11 @@
     * 增加一些奇怪的补丁开关 http://lua-users.org/wiki/LuaPowerPatches    
         新增的 opcode 依次往后排列，实际反编译时先用 luaopswap 处理
         * continue : Continue Statement (5.1.3)
-        * GETCNUMBER/SETCNUMBER : CNUMBER patch (5.1)
-        * for patch used in Payday2 : http://25thandclement.com/~william/lua-5.1.2-for.patch
+        * GETCNUMBER/SETCNUMBER : CNUMBER patch (5.1)    
+            http://lua-users.org/wiki/CnumberPatch
+        * TESTNIL/TFORCALL : for patch used in Payday2 : Yieldable For Loop (5.1.5)    
+            http://lua-users.org/wiki/YieldableForLoops    
+            http://25thandclement.com/~william/lua-5.1.2-for.patch    
 
 * luaopswap  
     opcode 替换    
