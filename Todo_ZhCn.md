@@ -1,6 +1,6 @@
 * luadec
-    * luadec/proto.c char* DecompileConstant(const Proto* f, int i) #36    
-        5.2.1 及以上版本都有 LUA_TSHRSTR 和 LUA_TLNGSTR
+    * luadec/proto.c char* DecompileConstant(const Proto* f, int i)  
+        5.2.1 及以上版本都有 LUA_TSHRSTR 和 LUA_TLNGSTR，参见 #36  
 
     * 增加一些奇怪的补丁开关 http://lua-users.org/wiki/LuaPowerPatches    
         新增的 opcode 依次往后排列，实际反编译时先用 luaopswap 处理
