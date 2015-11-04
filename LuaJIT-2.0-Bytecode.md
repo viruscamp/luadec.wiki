@@ -497,42 +497,66 @@ inclusive.</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>KSTR</td>
 <td>dst</td>
 <td colspan="2">str</td>
 <td>Set A to string constant D</td>
+<td>loadk a d</td>
 </tr>
 <tr>
 <td>KCDATA</td>
 <td>dst</td>
 <td colspan="2">cdata</td>
 <td>Set A to cdata constant D</td>
+<td>?</td>
 </tr>
 <tr>
 <td>KSHORT</td>
 <td>dst</td>
 <td colspan="2">lits</td>
 <td>Set A to 16 bit signed integer D</td>
+<td>loadk a *d , need to add a new constant D</td>
 </tr>
 <tr>
 <td>KNUM</td>
 <td>dst</td>
 <td colspan="2">num</td>
 <td>Set A to number constant D</td>
+<td>loadk a d</td>
 </tr>
 <tr>
 <td>KPRI</td>
 <td>dst</td>
 <td colspan="2">pri</td>
 <td>Set A to primitive D</td>
+<td>
+d==0 --> loadnil a a <br/>
+d==1 --> loadbool a 0 0 <br/>
+d==2 --> loadbool a 1 0
+</td>
+<td>
+local a=not (b or c) <br/>
+<br/>
+[6] jmp        2            ; pc+=2 (goto [9]) <br/>
+[7] loadbool   0   0   1    ; R0 := false; PC := pc+=1 (goto [9]) <br/>
+[8] loadbool   0   1   0    ; R0 := true <br/>
+<br/>
+0006    JMP      1 => 0010 <br/>
+0007 => KPRI     0   1 <br/>
+0008    JMP      1 => 0010 <br/>
+0009    KPRI     0   2 <br/>
+</td>
 </tr>
 <tr>
 <td>KNIL</td>
 <td>base</td>
 <td colspan="2">base</td>
 <td>Set slots A to D to nil</td>
+<td>loadnil a d</td>
 </tr>
 </table>
 
