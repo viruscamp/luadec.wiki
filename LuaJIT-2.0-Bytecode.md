@@ -758,8 +758,11 @@ newtable a *arraysize *hashsize <br/>
 <td></td>
 <td>num*</td>
 <td>(A-1)[D], (A-1)[D+1], ... = A, A+1, ...</td>
-<td>setlist a-1 *d</td>
-<td>? translate to SETLIST A B C R(A)[(C-1)*FPF+i] := R(A+i), 1 <= i <= B</td>
+<td>setlist a-1 0 *c</td>
+<td>
+{...} or {f()}, following a vararg or call* <br/>
+like {1,2,3,...} cause *c too complex
+</td>
 </tr>
 </table>
 
