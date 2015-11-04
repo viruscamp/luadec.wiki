@@ -6,8 +6,8 @@
     * add code to process some power patches  
         增加一些奇怪的补丁开关  
         http://lua-users.org/wiki/LuaPowerPatches    
-        新增的 opcode 依次往后排列，实际反编译时先用 luaopswap 处理
-        add new opcodes after VARARG, must be processed by luaopswap
+        新增的 opcode 依次往后排列，实际反编译时先用 luaopswap 处理    
+        add new opcodes after VARARG, must be processed by luaopswap    
         * [ ] continue : Continue Statement (5.1.3)
         * [ ] GETCNUMBER/SETCNUMBER : CNUMBER patch (5.1)    
             http://lua-users.org/wiki/CnumberPatch
