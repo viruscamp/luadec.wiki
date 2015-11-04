@@ -69,84 +69,104 @@ instruction which holds the target of the conditional jump. All
 comparisons and tests jump to the target if the comparison or test is
 true. Otherwise they fall through to the instruction <em>after</em> the <code>JMP</code>.</p>
 
+ISLT --> lt 1
+ISGE --> lt 0
+ISLE --> le 1
+ISGT --> le 0
+ISEQ --> eq 1
+ISNE --> eq 0
+
 <table>
 <tr>
 <th width="80"><center>OP</center></th>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode OpCode</th>
 </tr>
 <tr>
 <td>ISLT</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A &lt; D</td>
+<td>lt 1 a d</td>
 </tr>
 <tr>
 <td>ISGE</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A ≥ D</td>
+<td>lt 0 a d</td>
 </tr>
 <tr>
 <td>ISLE</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A ≤ D</td>
+<td>le 1 a d</td>
 </tr>
 <tr>
 <td>ISGT</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A &gt; D</td>
+<td>le 0 a d</td>
 </tr>
 <tr>
 <td>ISEQV</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A = D</td>
+<td>eq 1 a d</td>
 </tr>
 <tr>
 <td>ISNEV</td>
 <td>var</td>
 <td colspan="2">var</td>
 <td>Jump if A ≠ D</td>
+<td>eq 0 a d</td>
 </tr>
 <tr>
 <td>ISEQS</td>
 <td>var</td>
 <td colspan="2">str</td>
 <td>Jump if A = D</td>
+<td>eq 1 a d</td>
 </tr>
 <tr>
 <td>ISNES</td>
 <td>var</td>
 <td colspan="2">str</td>
 <td>Jump if A ≠ D</td>
+<td>eq 0 a d</td>
 </tr>
 <tr>
 <td>ISEQN</td>
 <td>var</td>
 <td colspan="2">num</td>
 <td>Jump if A = D</td>
+<td>eq 1 a d</td>
 </tr>
 <tr>
 <td>ISNEN</td>
 <td>var</td>
 <td colspan="2">num</td>
 <td>Jump if A ≠ D</td>
+<td>eq 0 a d</td>
 </tr>
 <tr>
 <td>ISEQP</td>
 <td>var</td>
 <td colspan="2">pri</td>
 <td>Jump if A = D</td>
+<td>eq 1 a d</td>
 </tr>
 <tr>
 <td>ISNEP</td>
 <td>var</td>
 <td colspan="2">pri</td>
 <td>Jump if A ≠ D</td>
+<td>eq 0 a d</td>
 </tr>
 </table>
 
@@ -163,38 +183,47 @@ source code as follows:</p>
 <tr>
 <th>Source code</th>
 <th>Bytecode</th>
+<th>Lua Bytecode</th>
 </tr>
 <tr>
 <td>if x &lt; y then</td>
 <td>ISGE x y</td>
+<td>lt 0 x y</td>
 </tr>
 <tr>
 <td>if x &lt;= y then</td>
 <td>ISGT x y</td>
+<td>le 0 x y</td>
 </tr>
 <tr>
 <td>if x &gt; y then</td>
 <td>ISGE y x</td>
+<td>lt 0 y x</td>
 </tr>
 <tr>
 <td>if x &gt;= y then</td>
 <td>ISGT y x</td>
+<td>le 0 y x</td>
 </tr>
 <tr>
 <td>if not (x &lt; y) then</td>
 <td>ISLT x y</td>
+<td>lt 1 x y</td>
 </tr>
 <tr>
 <td>if not (x &lt;= y) then</td>
 <td>ISLE x y</td>
+<td>le 1 x y</td>
 </tr>
 <tr>
 <td>if not (x &gt; y) then</td>
 <td>ISLT y x</td>
+<td>lt 1 y x</td>
 </tr>
 <tr>
 <td>if not (x &gt;= y) then</td>
 <td>ISLE y x</td>
+<td>le 1 y x</td>
 </tr>
 </table>
 
