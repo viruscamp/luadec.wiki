@@ -1,4 +1,4 @@
-Copy from http://wiki.luajit.org/Bytecode-2.0
+Based on http://wiki.luajit.org/Bytecode-2.0
 
 <h2><a class="anchor" id="introduction" href="#introduction"><i class="fa fa-link"></i></a>Introduction</h2>
 
@@ -243,30 +243,35 @@ operators.</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
 </tr>
 <tr>
 <td>ISTC</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Copy D to A and jump, if D is true</td>
+<td>testset a d 1</td>
 </tr>
 <tr>
 <td>ISFC</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Copy D to A and jump, if D is false</td>
+<td>testset a d 0</td>
 </tr>
 <tr>
 <td>IST</td>
 <td> </td>
 <td colspan="2">var</td>
 <td>Jump if D is true</td>
+<td>test d 1</td>
 </tr>
 <tr>
 <td>ISF</td>
 <td> </td>
 <td colspan="2">var</td>
 <td>Jump if D is false</td>
+<td>test d 0</td>
 </tr>
 </table>
 
@@ -285,34 +290,54 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
 </tr>
 <tr>
 <td>MOV</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Copy D to A</td>
+<td>move a d</td>
 </tr>
 <tr>
 <td>NOT</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Set A to boolean not of D</td>
+<td>not a d</td>
 </tr>
 <tr>
 <td>UNM</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Set A to -D (unary minus)</td>
+<td>unm a d</td>
 </tr>
 <tr>
 <td>LEN</td>
 <td>dst</td>
 <td colspan="2">var</td>
 <td>Set A to #D (object length)</td>
+<td>len a d</td>
 </tr>
 </table>
 
 <h2><a class="anchor" id="binary-ops" href="#binary-ops"><i class="fa fa-link"></i></a>Binary ops</h2>
+
+ADDVN / ADDVV ---> add  
+SUBVN / SUBVV ---> sub  
+MULVN / MULVV ---> mul  
+DIVVN / DIVVV ---> div  
+MODVN / MODVV ---> mod  
+POW ---> pow  
+
+ADDNV A B C ---> add a c b  
+SUBNV A B C ---> sub a c b  
+MULNV A B C ---> mul a c b  
+DIVNV A B C ---> div a c b  
+MODNV A B C ---> mod a c b  
+
+CAT ---> concat  
 
 <table>
 <tr>
@@ -321,6 +346,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <th width="35"><center>B</center></th>
 <th width="35"><center>C</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
 </tr>
 <tr>
 <td>ADDVN</td>
@@ -328,6 +354,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = B + C</td>
+<td>add a b c</td>
 </tr>
 <tr>
 <td>SUBVN</td>
@@ -335,6 +362,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = B - C</td>
+<td>sub a b c</td>
 </tr>
 <tr>
 <td>MULVN</td>
@@ -342,6 +370,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = B * C</td>
+<td>mul a b c</td>
 </tr>
 <tr>
 <td>DIVVN</td>
@@ -349,6 +378,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = B / C</td>
+<td>div a b c</td>
 </tr>
 <tr>
 <td>MODVN</td>
@@ -356,6 +386,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = B % C</td>
+<td>mod a b c</td>
 </tr>
 <tr>
 <td>ADDNV</td>
@@ -363,6 +394,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = C + B</td>
+<td>add a c b</td>
 </tr>
 <tr>
 <td>SUBNV</td>
@@ -370,6 +402,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = C - B</td>
+<td>sub a c b</td>
 </tr>
 <tr>
 <td>MULNV</td>
@@ -377,6 +410,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = C * B</td>
+<td>mul a c b</td>
 </tr>
 <tr>
 <td>DIVNV</td>
@@ -384,6 +418,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = C / B</td>
+<td>div a c b</td>
 </tr>
 <tr>
 <td>MODNV</td>
@@ -391,6 +426,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>num</td>
 <td>A = C % B</td>
+<td>mod a c b</td>
 </tr>
 <tr>
 <td>ADDVV</td>
@@ -398,6 +434,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B + C</td>
+<td>add a b c</td>
 </tr>
 <tr>
 <td>SUBVV</td>
@@ -405,6 +442,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B - C</td>
+<td>sub a b c</td>
 </tr>
 <tr>
 <td>MULVV</td>
@@ -412,6 +450,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B * C</td>
+<td>mul a b c</td>
 </tr>
 <tr>
 <td>DIVVV</td>
@@ -419,6 +458,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B / C</td>
+<td>div a b c</td>
 </tr>
 <tr>
 <td>MODVV</td>
@@ -426,6 +466,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B % C</td>
+<td>mod a b c</td>
 </tr>
 <tr>
 <td>POW</td>
@@ -433,6 +474,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B ^ C</td>
+<td>pow a b c</td>
 </tr>
 <tr>
 <td>CAT</td>
@@ -440,6 +482,7 @@ ops can easily be turned into test ops in the previously emitted bytecode.</p>
 <td>rbase</td>
 <td>rbase</td>
 <td>A = B .. ~ .. C</td>
+<td>concat a b c</td>
 </tr>
 </table>
 
