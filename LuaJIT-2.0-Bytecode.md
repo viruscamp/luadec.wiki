@@ -69,12 +69,12 @@ instruction which holds the target of the conditional jump. All
 comparisons and tests jump to the target if the comparison or test is
 true. Otherwise they fall through to the instruction <em>after</em> the <code>JMP</code>.</p>
 
-ISLT --> lt 1
-ISGE --> lt 0
-ISLE --> le 1
-ISGT --> le 0
-ISEQ --> eq 1
-ISNE --> eq 0
+ISLT --> lt 1  
+ISGE --> lt 0  
+ISLE --> le 1  
+ISGT --> le 0  
+ISEQV / ISEQS / ISEQN / ISEQP --> eq 1  
+ISNEV / ISNES / ISNEN / ISNEP --> eq 0  
 
 <table>
 <tr>
@@ -82,7 +82,7 @@ ISNE --> eq 0
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
-<th>Lua Bytecode OpCode</th>
+<th>Lua Bytecode</th>
 </tr>
 <tr>
 <td>ISLT</td>
