@@ -814,8 +814,8 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Call: A, ..., A+B-2 = A(A+1, ..., A+C+MULTRES)</td>
-<td>call a *c b</td>
-<td>Calucate *c from C and MULTRES, a+*c-1 = A+C+MULTRES</td>
+<td>call a 0 b</td>
+<td>0 means use all args of previous call or vararg</td>
 </tr>
 <tr>
 <td>CALL</td>
@@ -831,8 +831,8 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td></td>
 <td>lit</td>
 <td>Tailcall: return A(A+1, ..., A+D+MULTRES)</td>
-<td>tailcall a *b 0 , c=0 which is ignored</td>
-<td>Caluecate *b from D and MULTRES, a+*b-1 = A+D+MULTRES</td>
+<td>tailcall a 0 0</td>
+<td>0 means use all args of previous call or vararg</td>
 </tr>
 <tr>
 <td>CALLT</td>
@@ -840,7 +840,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td></td>
 <td>lit</td>
 <td>Tailcall: return A(A+1, ..., A+D-1)</td>
-<td>tailcall a d 0 , c=0 which is ignored</td>
+<td>tailcall a d 0</td>
 </tr>
 <tr>
 <td>ITERC</td>
@@ -916,24 +916,29 @@ MULTRES is added to that to get the actual number of results to return.</p>
 <td>base</td>
 <td colspan="2">lit</td>
 <td>return A, ..., A+D+MULTRES-1</td>
+<td>return a 0</td>
+<td>0 means use all args of previous call or vararg</td>
 </tr>
 <tr>
 <td>RET</td>
 <td>rbase</td>
 <td colspan="2">lit</td>
 <td>return A, ..., A+D-2</td>
+<td>return a d</td>
 </tr>
 <tr>
 <td>RET0</td>
 <td>rbase</td>
 <td colspan="2">lit</td>
 <td>return</td>
+<td>return 0 1</td>
 </tr>
 <tr>
 <td>RET1</td>
 <td>rbase</td>
 <td colspan="2">lit</td>
 <td>return A</td>
+<td>return a 2</td>
 </tr>
 </table>
 
