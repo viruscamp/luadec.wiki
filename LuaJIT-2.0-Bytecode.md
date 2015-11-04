@@ -519,7 +519,8 @@ inclusive.</p>
 <td>dst</td>
 <td colspan="2">lits</td>
 <td>Set A to 16 bit signed integer D</td>
-<td>loadk a *d , need to add a new constant D</td>
+<td>loadk a *d</td>
+<td>need to add a new constant D</td>
 </tr>
 <tr>
 <td>KNUM</td>
@@ -571,48 +572,74 @@ multiple values need to be set to <code>nil</code>.</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>UGET</td>
 <td>dst</td>
 <td colspan="2">uv</td>
 <td>Set A to upvalue D</td>
+<td>getupval a d</td>
 </tr>
 <tr>
 <td>USETV</td>
 <td>uv</td>
 <td colspan="2">var</td>
 <td>Set upvalue A to D</td>
+<td>setupval a d</td>
 </tr>
 <tr>
 <td>USETS</td>
 <td>uv</td>
 <td colspan="2">str</td>
 <td>Set upvalue A to string constant D</td>
+<td>
+loadk *tmp d <br/>
+setupval a *tmp
+</td>
 </tr>
 <tr>
 <td>USETN</td>
 <td>uv</td>
 <td colspan="2">num</td>
 <td>Set upvalue A to number constant D</td>
+<td>
+loadk *tmp d <br/>
+setupval a *tmp
+</td>
 </tr>
 <tr>
 <td>USETP</td>
 <td>uv</td>
 <td colspan="2">pri</td>
 <td>Set upvalue A to primitive D</td>
+<td>
+loadnil/loadbool *tmp d , see KPRI<br/>
+setupval a *tmp
+</td>
 </tr>
 <tr>
 <td>UCLO</td>
 <td>rbase</td>
 <td colspan="2">jump</td>
 <td>Close upvalues for slots ≥ rbase and jump to target D</td>
+<td>
+close a <br/>
+jmp d
+</td>
+<td>UCLO before RET* can be ignore</td>
 </tr>
 <tr>
 <td>FNEW</td>
 <td>dst</td>
 <td colspan="2">func</td>
 <td>Create new closure from prototype D and store it in A</td>
+<td>
+closure a d <br/>
+move/getupval ... , for upvals
+</td>
+<td>remember to add n move/getupval , which n is number of upvals used by closure</td>
 </tr>
 </table>
 
@@ -633,6 +660,8 @@ instruction.</p>
 <th width="35"><center>B</center></th>
 <th width="35"><center>C/D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>TNEW</td>
@@ -640,6 +669,8 @@ instruction.</p>
 <td></td>
 <td>lit</td>
 <td>Set A to new table with size D (see below)</td>
+<td>newtable a *arraysize *hashsize</td>
+<td>calucate arraysize and hashsize from D</td>
 </tr>
 <tr>
 <td>TDUP</td>
@@ -647,6 +678,13 @@ instruction.</p>
 <td></td>
 <td>tab</td>
 <td>Set A to duplicated template table D</td>
+<td>
+newtable a *arraysize *hashsize <br/>
+*move *tmpx *constarray <br/>
+*setlist a *tmpx <br/>
+*settable a *consthashkey *consthashvalue
+</td>
+<td>Extract luajit table constant D to multiple contants and multiple settable opcodes</td>
 </tr>
 <tr>
 <td>GGET</td>
@@ -654,6 +692,7 @@ instruction.</p>
 <td></td>
 <td>str</td>
 <td>A = _G[D]</td>
+<td>getglobal a d</td>
 </tr>
 <tr>
 <td>GSET</td>
@@ -661,6 +700,7 @@ instruction.</p>
 <td></td>
 <td>str</td>
 <td>_G[D] = A</td>
+<td>setglobal a d</td>
 </tr>
 <tr>
 <td>TGETV</td>
@@ -668,6 +708,7 @@ instruction.</p>
 <td>var</td>
 <td>var</td>
 <td>A = B[C]</td>
+<td>gettable a b c</td>
 </tr>
 <tr>
 <td>TGETS</td>
@@ -675,6 +716,7 @@ instruction.</p>
 <td>var</td>
 <td>str</td>
 <td>A = B[C]</td>
+<td>gettable a b c</td>
 </tr>
 <tr>
 <td>TGETB</td>
@@ -682,6 +724,8 @@ instruction.</p>
 <td>var</td>
 <td>lit</td>
 <td>A = B[C]</td>
+<td>gettable a b *c</td>
+<td>Need to add a new constant c (unsigned integer index (0..255))</td>
 </tr>
 <tr>
 <td>TSETV</td>
@@ -689,6 +733,7 @@ instruction.</p>
 <td>var</td>
 <td>var</td>
 <td>B[C] = A</td>
+<td>settable b c a</td>
 </tr>
 <tr>
 <td>TSETS</td>
@@ -696,6 +741,7 @@ instruction.</p>
 <td>var</td>
 <td>str</td>
 <td>B[C] = A</td>
+<td>settable b c a</td>
 </tr>
 <tr>
 <td>TSETB</td>
@@ -703,6 +749,8 @@ instruction.</p>
 <td>var</td>
 <td>lit</td>
 <td>B[C] = A</td>
+<td>settable b *c a</td>
+<td>Need to add a new constant c (unsigned integer index (0..255))</td>
 </tr>
 <tr>
 <td>TSETM</td>
@@ -710,6 +758,8 @@ instruction.</p>
 <td></td>
 <td>num*</td>
 <td>(A-1)[D], (A-1)[D+1], ... = A, A+1, ...</td>
+<td>setlist a-1 *d</td>
+<td>? translate to SETLIST A B C R(A)[(C-1)*FPF+i] := R(A+i), 1 <= i <= B</td>
 </tr>
 </table>
 
