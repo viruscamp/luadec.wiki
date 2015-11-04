@@ -805,6 +805,8 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <th width="35"><center>B</center></th>
 <th width="35"><center>C/D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>CALLM</td>
@@ -812,6 +814,8 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Call: A, ..., A+B-2 = A(A+1, ..., A+C+MULTRES)</td>
+<td>call a *c b</td>
+<td>Calucate *c from C and MULTRES, a+*c-1 = A+C+MULTRES</td>
 </tr>
 <tr>
 <td>CALL</td>
@@ -819,6 +823,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Call: A, ..., A+B-2 = A(A+1, ..., A+C-1)</td>
+<td>call a c b</td>
 </tr>
 <tr>
 <td>CALLMT</td>
@@ -826,6 +831,8 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td></td>
 <td>lit</td>
 <td>Tailcall: return A(A+1, ..., A+D+MULTRES)</td>
+<td>tailcall a *b 0 , c=0 which is ignored</td>
+<td>Caluecate *b from D and MULTRES, a+*b-1 = A+D+MULTRES</td>
 </tr>
 <tr>
 <td>CALLT</td>
@@ -833,6 +840,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td></td>
 <td>lit</td>
 <td>Tailcall: return A(A+1, ..., A+D-1)</td>
+<td>tailcall a d 0 , c=0 which is ignored</td>
 </tr>
 <tr>
 <td>ITERC</td>
@@ -840,6 +848,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Call iterator: A, A+1, A+2 = A-3, A-2, A-1; A, ..., A+B-2 = A(A+1, A+2)</td>
+<td>? tforloop</td>
 </tr>
 <tr>
 <td>ITERN</td>
@@ -847,6 +856,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Specialized ITERC, if iterator function A-3 is next()</td>
+<td>? tforloop</td>
 </tr>
 <tr>
 <td>VARG</td>
@@ -854,6 +864,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td>lit</td>
 <td>lit</td>
 <td>Vararg: A, ..., A+B-2 = ...</td>
+<td>vararg a b</td>
 </tr>
 <tr>
 <td>ISNEXT</td>
@@ -861,6 +872,7 @@ multiple results. It's used by calls (<code>CALLM</code> or <code>CALLMT</code>)
 <td></td>
 <td>jump</td>
 <td>Verify ITERN specialization and jump</td>
+<td>?</td>
 </tr>
 </table>
 
@@ -896,6 +908,8 @@ MULTRES is added to that to get the actual number of results to return.</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>RETM</td>
@@ -948,6 +962,8 @@ different bytecode instructions:</p>
 <th width="35"><center>A</center></th>
 <th colspan="2" width="90"><center>D</center></th>
 <th>Description</th>
+<th>Lua Bytecode</th>
+<th>Comment</th>
 </tr>
 <tr>
 <td>FORI</td>
