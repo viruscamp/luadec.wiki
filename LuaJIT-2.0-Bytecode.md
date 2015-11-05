@@ -273,6 +273,20 @@ operators.</p>
 <td>Jump if D is false</td>
 <td>test d 0</td>
 </tr>
+<tr>
+<td>ISTYPE</td>
+<td>var</td>
+<td colspan="2">lit</td>
+<td>new in 2.1.0-beta1</td>
+<td></td>
+</tr>
+<tr>
+<td>ISNUM</td>
+<td>var</td>
+<td colspan="2">lit</td>
+<td>new in 2.1.0-beta1</td>
+<td></td>
+</tr>
 </table>
 
 <p><em>Q</em>: What do we need the test and copy ops for?</p>
@@ -719,6 +733,15 @@ newtable a *arraysize *hashsize <br/>
 <td>gettable a b c</td>
 </tr>
 <tr>
+<td>TGETR</td>
+<td>dst</td>
+<td>var</td>
+<td>var</td>
+<td></td>
+<td></td>
+<td>new in 2.1.0-beta1</td>
+</tr>
+<tr>
 <td>TGETB</td>
 <td>dst</td>
 <td>var</td>
@@ -763,6 +786,15 @@ newtable a *arraysize *hashsize <br/>
 {...} or {f()}, following a vararg or call* <br/>
 like {1,2,3,...} cause *c too complex
 </td>
+</tr>
+<tr>
+<td>TSETR</td>
+<td>var</td>
+<td>var</td>
+<td>var</td>
+<td></td>
+<td></td>
+<td>new in 2.1.0-beta1</td>
 </tr>
 </table>
 
