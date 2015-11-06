@@ -43,4 +43,5 @@ ktabtypeU = enum {
 }
 
 2.1.0 LG_GC64 for arm64 will disable JIT, enable BCDUMP_F_FR2
+use one more reg for method call like CALLM CALL for_iter
 ```
