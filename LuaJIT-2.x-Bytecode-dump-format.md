@@ -42,8 +42,5 @@ ktabtypeU = enum {
   >= BCDUMP_KTAB_STR : sizeStr = ktabtypeU - BCDUMP_KTAB_STR
 }
 
-2.1.0 LG_GC64
-GCSize
-MRef
-GCRef
+2.1.0 LG_GC64 for arm64 will disable JIT, enable BCDUMP_F_FR2
 ```
