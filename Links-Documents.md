@@ -8,6 +8,9 @@ http://blog.chinaunix.net/uid-380521-id-2412540.html
 * A No-Frills Introduction to Lua 5.1 VM Instructions  
 http://luaforge.net/docman/83/98/ANoFrillsIntroToLua51VMInstructions.pdf
 
+* Lua 5.3 Bytecode Reference
+http://the-ravi-programming-language.readthedocs.org/en/stable/lua_bytecode_reference.html
+
 * ChunkSpy: a Lua 5 binary chunk disassembler  
 http://chunkspy.luaforge.net/
 
