@@ -1,0 +1,30 @@
+寄存器分配算法
+
+Lua 5.x 是基于寄存器的虚拟机，寄存器分配是在编译时确定的。
+
+缺省时，Lua 具有 250 的最大栈帧尺寸，在 llimits.h 中编码为 MAXSTACK 。  
+它进而限制了每函数的局部变量的最大数目，200，在 luaconf.h 中编码为 LUAI_MAXVARS 。  
+该文件中的其他限制包括每函数的最大 upvalue 数（ 60 ） ， 编码为LUAI_MAXUPVALUES，调用深度，最小 C 栈尺寸，等等。  
+并且，囿于 18 位的 sBx 字段，跳转和控制结构不能超出大约131071 的跳转距离。  
+
+反编译时，我们可以逆向寄存器分配算法来得到 strip 掉的 f->sizelocvars 和 f->locvars (varname, startpc, endpc)。
+并且猜测出 block 结尾
+
+Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于某一个 pc， 这把 stack 分成3个区域， 变量区，临时寄存器区，未分配区
+* freereg , reg>=freereg 的是未分配寄存器
+* tmpreg , reg>=tmpreg 的不可能是变量
+* tmpreg <= freereg
+
+我们应该把 lua vm OpCode 分类
+* 读 ra
+    一次写后读多次的必然是变量 tmpreg > ra，只读写一次暂时认为是临时寄存器(可能被改成变量)
+* 写 rb
+    暂时认为一次写为一个变量的开始(可能导致一个变量被拆成多个)
+* 只能使用 临时寄存器 rc OP_SETLIST
+    必然导致 tmpreg <= rc
+* OP_CLOSE rx
+    必然导致 freereg == tmpreg == rx
+* 必然分配变量 FOR
+* 此时 临时寄存器区 必须为空
+
+tmpreg 减少意味着 block 结尾
