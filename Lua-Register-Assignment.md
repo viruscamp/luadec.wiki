@@ -16,15 +16,15 @@ Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于
 * tmpreg <= freereg
 
 我们应该把 lua vm OpCode 分类
-* 读 ra
+* 读 ra    
     一次写后读多次的必然是变量 tmpreg > ra，只读写一次暂时认为是临时寄存器(可能被改成变量)
-* 写 rb
+* 写 rb    
     暂时认为一次写为一个变量的开始(可能导致一个变量被拆成多个)
-* 只能使用 临时寄存器 rc OP_SETLIST
+* 只能使用 临时寄存器 rc OP_SETLIST    
     必然导致 tmpreg <= rc
-* OP_CLOSE rx
+* OP_CLOSE rx    
     必然导致 freereg == tmpreg == rx
-* 必然分配变量 FOR
-* 此时 临时寄存器区 必须为空
+* 必然分配变量 FOR    
+* 此时 临时寄存器区 必须为空    
 
 tmpreg 减少意味着 block 结尾
