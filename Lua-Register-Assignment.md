@@ -33,19 +33,24 @@ Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于
 
 tmpreg 减少意味着 block 结尾
 
-如何使用 f->localvars
+如何使用 f->locvars    
+应该可以使用 lfunc.c 的 luaF_getlocalname    
+也可以使用下面的算法
 ```
-currlocalvar = 0
+currlocvar = 0
 vars = new stack
 for (pc=0; ;pc++) {
   // pop 所有 endpc < pc 的
-  while (vars.size > 0 and var.top.endpc < pc) {
+  while (vars.size > 0 && var.top.endpc < pc) {
     vars.pop()
   }
   // push 所有 startpc >= pc 的，移到下一个未使用的变量
-  while (localvars[currlocalvar].startpc >= pc) {
-    var.push(localvars[currlocalvar++]
+  while (currlocvar < sizelocvars && locvars[currlocvar].startpc >= pc) {
+    var.push(locvars[currlocvar++]
   }
-  // 那么此时 vars[r] 即对应 reg[r] 的变量名
+  // 那么此时 vars[r] 即对应 reg[r] 的变量
 }
 ```
+
+lparse 生成的 f->locvars endpc 必然为 block 结尾    
+guess 生成的 f->locvars endpc 目前只能确定到 最后一次读
