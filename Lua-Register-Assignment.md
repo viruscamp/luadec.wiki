@@ -17,9 +17,13 @@ Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于
 
 我们应该把 lua vm OpCode 分类
 * 读 ra    
-    一次写后读多次的必然是变量 tmpreg > ra，只读写一次暂时认为是临时寄存器(可能被改成变量)
+    一次写后读多次的必然是变量 tmpreg > ra    
+    只读写一次暂时认为是临时寄存器(可能被改成变量)    
 * 写 rb    
-    暂时认为一次写为一个变量的开始(可能导致一个变量被拆成多个)
+    第一次写 设为变量定义 startpc    
+    以后的使用（读，写）只能在变量定义所在 block 的 子 block    
+    暂时认为一次写为一个变量的开始(可能导致一个变量被拆成多个)    
+    只写一次没有读，必然是变量
 * 只能使用 临时寄存器 rc OP_SETLIST    
     必然导致 tmpreg <= rc
 * OP_CLOSE rx    
@@ -28,3 +32,20 @@ Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于
 * 此时 临时寄存器区 必须为空    
 
 tmpreg 减少意味着 block 结尾
+
+如何使用 f->localvars
+```
+currlocalvar = 0
+vars = new stack
+for (pc=0; ;pc++) {
+  // pop 所有 endpc < pc 的
+  while (vars.size > 0 and var.top.endpc < pc) {
+    vars.pop()
+  }
+  // push 所有 startpc >= pc 的，移到下一个未使用的变量
+  while (localvars[currlocalvar].startpc >= pc) {
+    var.push(localvars[currlocalvar++]
+  }
+  // 那么此时 vars[r] 即对应 reg[r] 的变量名
+}
+```
