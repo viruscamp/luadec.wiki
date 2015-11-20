@@ -45,8 +45,8 @@ for (pc=0; ;pc++) {
   while (vars.size > 0 && var.top.endpc < pc) {
     vars.pop()
   }
-  // push 所有 startpc >= pc 的，移到下一个未使用的变量
-  while (currlocvar < sizelocvars && locvars[currlocvar].startpc >= pc) {
+  // push 所有 startpc <= pc 的，移到下一个未使用的变量
+  while (currlocvar < sizelocvars && locvars[currlocvar].startpc <= pc) {
     var.push(locvars[currlocvar++]
   }
   // 那么此时 vars[r] 即对应 reg[r] 的变量
