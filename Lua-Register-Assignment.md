@@ -58,3 +58,21 @@ guess 生成的 f->locvars endpc 目前只能确定到 最后一次读
 
 当一条指令解析完成后，还存在临时变量，就不能输出任何 statement  
 当一条指令解析完成后，没有临时变量了，除了 jmp close 等，必须有输出，例如 {1,2}[3]=4
+
+
+Local type | 5.1 startpc | 5.1 endpc | 5.2 startpc | 5.2 endpc
+--- | --- | --- | --- | ---
+function parameter |
+firstline |
+write once |
+write once in do |
+in do |
+in for |
+in tfor |
+in while |
+in repeat |
+in if then |
+in if else |
+
+
+
