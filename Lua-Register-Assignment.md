@@ -10,7 +10,8 @@ Lua 5.x 是基于寄存器的虚拟机，寄存器分配是在编译时确定的
 反编译时，我们可以逆向寄存器分配算法来得到 strip 掉的 f->sizelocvars 和 f->locvars (varname, startpc, endpc)。
 并且猜测出 block 结尾
 
-Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于某一个 pc， 这把 stack 分成3个区域， 变量区，临时寄存器区，未分配区
+Lua寄存器分配算法中最重要的两个变量 tmpreg 和 freereg ，对于某一个 pc， 这把 stack 分成3个区域， 变量区，临时寄存器区，未分配区    
+变量区是紧密排列的，临时变量中间可能有空洞
 * freereg , reg>=freereg 的是未分配寄存器
 * tmpreg , reg>=tmpreg 的不可能是变量
 * tmpreg <= freereg
@@ -54,3 +55,6 @@ for (pc=0; ;pc++) {
 
 lparse 生成的 f->locvars endpc 必然为 block 结尾    
 guess 生成的 f->locvars endpc 目前只能确定到 最后一次读
+
+当一条指令解析完成后，还存在临时变量，就不能输出任何 statement  
+当一条指令解析完成后，没有临时变量了，除了 jmp close 等，必须有输出，例如 {1,2}[3]=4
