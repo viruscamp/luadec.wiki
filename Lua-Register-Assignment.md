@@ -60,6 +60,46 @@ guess 生成的 f->locvars endpc 目前只能确定到 最后一次读
 当一条指令解析完成后，没有临时变量了，除了 jmp close 等，必须有输出，例如 {1,2}[3]=4
 
 
+关于 luac 中 locvars 部分
+* 没有记录对应 reg
+* startpc endpc 对应的 pc 是从 1 开始的
+* startpc = 0 时， 对应函数参数
+* 5.1 nil 优化的 local 也是 startpc = 0
+    * 包括 do 内部 nil 优化的
+    * do 内部 local 被 nil 优化而没用过，导致 startpc=endpc=0
+* 5.1 endpc 不包括最后强制插入的 return
+* 5.2/5.3 endpc 包括最后强制插入的 return
+* 5.1 endpc 不包括所在作用域的 close
+* 5.2/5.3 endpc 包括所在作用域用于 close 的 jmp
+* 有可能一个 reg 在一条指令中既用作临时变量又用作 local
+```
+f->locvars
+typedef struct LocVar {
+  TString *varname;
+  // 对应的 pc 是从 1 开始的
+  int startpc;  /* 1-based first point where variable is active, 0 means function arguments and nil optimization */
+  int endpc;    /* 1-based first point where variable is dead */
+} LocVar;
+
+/*
+** local_number and pc are 1-based not 0-based
+** Look for n-th local variable at line `line' in function `func'.
+** Returns NULL if not found.
+*/
+const char *luaF_getlocalname (const Proto *f, int local_number, int pc) {
+  int i;
+  for (i = 0; i<f->sizelocvars && f->locvars[i].startpc <= pc; i++) {
+    if (pc < f->locvars[i].endpc) {  /* is variable active? */
+      local_number--;
+      if (local_number == 0)
+        return getstr(f->locvars[i].varname);
+    }
+  }
+  return NULL;  /* not found */
+}
+```
+
+
 Local type | 5.1 startpc | 5.1 endpc | 5.2 startpc | 5.2 endpc
 --- | --- | --- | --- | ---
 function parameter |
@@ -73,6 +113,5 @@ in while |
 in repeat |
 in if then |
 in if else |
-
 
 
