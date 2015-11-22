@@ -41,12 +41,12 @@ tmpreg 减少意味着 block 结尾
 currlocvar = 0
 vars = new stack
 for (pc=0; ;pc++) {
-  // pop 所有 endpc < pc 的
-  while (vars.size > 0 && var.top.endpc < pc) {
+  // pop 所有 endpc < pc 的 ，注意 endpc is 1-based
+  while (vars.size > 0 && var.top.endpc < pc+1) {
     vars.pop()
   }
-  // push 所有 startpc <= pc 的，移到下一个未使用的变量
-  while (currlocvar < sizelocvars && locvars[currlocvar].startpc <= pc) {
+  // push 所有 startpc <= pc 的，startpc is 1-based, 移到下一个未使用的变量
+  while (currlocvar < sizelocvars && locvars[currlocvar].startpc <= pc+1) {
     var.push(locvars[currlocvar++]
   }
   // 那么此时 vars[r] 即对应 reg[r] 的变量
