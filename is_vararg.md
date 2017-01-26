@@ -8,7 +8,7 @@ function defined with ..., like function f(...) or function f(x,...)
 #ifdef LUA_COMPAT_VARARG
   always has another param arg as local
 is_vararg = 3 : use ... in function body, arg = nil
-  If you use both ... , you will get here
+  If you use ... , you will get here
 is_vararg = 7 : not use ... in function body, arg = {...}
   for compatity with 5.0
   If you do not use ... , you will get here
