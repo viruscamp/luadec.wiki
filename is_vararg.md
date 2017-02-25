@@ -26,6 +26,26 @@ is_vararg = 2
   whether you use ... or not , without another local arg , can be executed in a lua.exe with LUA_COMPAT_VARARG defined
   不管用没用 ... arg ，默认没有定义 local arg  ， 此函数可以在定义了 LUA_COMPAT_VARARG 的解释器 lua.exe 中运行
 ```
+```lua
+-- R0 : param arg
+-- R1 : param a
+-- R2 : vararg arg
+-- R3 : local arg
+-- R4 : local a
+local function vararg_var3(arg,a,...)
+	-- LUA_COMPAT_VARARG is_vararg=3 , vararg as local arg=nil , override param arg
+	local arg = 3 -- override vararg arg
+	local a = 4 -- override param a
+	return {...}
+end
+
+local function vararg_var7(arg,a,...)
+	-- LUA_COMPAT_VARARG is_vararg=7 , vararg as local arg={...} , override param arg
+	local arg = 3 -- override vararg arg
+	local a = 4 -- override param a
+	return nil
+end
+```
 
 + Lua 5.2 and 5.3
 ```
