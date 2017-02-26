@@ -9,9 +9,9 @@
         新增的 opcode 依次往后排列，实际反编译时先用 luaopswap 处理    
         add new opcodes after VARARG, must be processed by luaopswap    
         * [ ] continue : Continue Statement (5.1.3)
-        * [ ] GETCNUMBER/SETCNUMBER : CNUMBER patch (5.1)    
+        * [x] GETCNUMBER/SETCNUMBER : CNUMBER patch (5.1)    
             http://lua-users.org/wiki/CnumberPatch
-        * [ ] TESTNIL/TFORCALL : for patch used in Payday2 : Yieldable For Loop (5.1.5)    
+        * [x] TESTNIL/TFORCALL : for patch used in Payday2 : Yieldable For Loop (5.1.5)    
             http://lua-users.org/wiki/YieldableForLoops    
             http://25thandclement.com/~william/lua-5.1.2-for.patch    
 
