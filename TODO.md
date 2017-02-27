@@ -1,4 +1,8 @@
 * luadec
+    * control flow analysis to get block and loop structures  
+        控制流分析出程序块与循环结构
+    * data flow analysis to get register assignments and variables defines of stripped chunk  
+        数据流分析寄存器分配与变量定义
     * [x] LUA_TSHRSTR and LUA_TLNGSTR for 5.2.1 and above except 5.2.0 , see issue#36  
         5.2.1 及以上版本都有 LUA_TSHRSTR 和 LUA_TLNGSTR，参见 #36  
         luadec/proto.c char* DecompileConstant(const Proto* f, int i)  
