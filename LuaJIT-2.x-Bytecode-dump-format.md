@@ -11,6 +11,7 @@ dump = header proto+ 0U
                 khash  = ktabk ktabk
                     ktabk = ktabtypeU { intU | (loU hiU) | strB* }
         knum = intU0 | (loU1 hiU)
+        uvdataH = /* Upvalue list. local slot|0x8000 or parent uv idx. */
 
 B = 8 bit, H = 16 bit, W = 32 bit, U = ULEB128 of W, U0/U1 = ULEB128 of W+1
 
