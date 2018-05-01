@@ -40,9 +40,9 @@ kgctypeU = enum {
     >= BCDUMP_KGC_STR   // sizeStr = kgctypeU - BCDUMP_KGC_STR
 }
 ktabtypeU = enum {
-    BCDUMP_KTAB_NIL,   // -
-    BCDUMP_KTAB_FALSE, // -
-    BCDUMP_KTAB_TRUE,  // -
+    BCDUMP_KTAB_NIL,   // nil
+    BCDUMP_KTAB_FALSE, // false
+    BCDUMP_KTAB_TRUE,  // true
     BCDUMP_KTAB_INT,   // int32 intU
     BCDUMP_KTAB_NUM,   // num (loU hiU)
     >= BCDUMP_KTAB_STR // sizeStr = ktabtypeU - BCDUMP_KTAB_STR
