@@ -48,6 +48,7 @@ ktabtypeU = enum {
     >= BCDUMP_KTAB_STR // sizeStr = ktabtypeU - BCDUMP_KTAB_STR
 }
 
-2.1.0 use -DLUAJIT_ENABLE_GC64 to enabled LJ_GC64 for arm64 , which also disable JIT and enable LJ_FR2, and add BCDUMP_F_FR2 for flagsU.
+2.1.0 use -DLUAJIT_ENABLE_GC64 to enabled LJ_GC64 for arm64 ,
+which also disable JIT and enable LJ_FR2, and add BCDUMP_F_FR2 for flagsU.
 LJ_FR2 use one more reg for method call like CALLM CALL for_iter
 ```
