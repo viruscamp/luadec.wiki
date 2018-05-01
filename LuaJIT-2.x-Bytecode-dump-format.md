@@ -1,15 +1,16 @@
 ```
-dump   = header proto+ 0U
-    header = ESC 'L' 'J' versionB flagsU [namelenU nameB*]
-    proto  = lengthU pdata
-        pdata  = phead bcinsW* uvdataH* kgc* knum* [debugB*]
-            phead  = flagsB numparamsB framesizeB numuvB numkgcU numknU numbcU [debuglenU [firstlineU numlineU]]
-            kgc    = kgctypeU { ktab | (loU hiU) | (rloU rhiU iloU ihiU) | strB* }
-                ktab   = narrayU nhashU karray* khash*
-                    karray = ktabk
-                    khash  = ktabk ktabk
-                        ktabk  = ktabtypeU { intU | (loU hiU) | strB* }
-            knum   = intU0 | (loU1 hiU)
+dump = header proto+ 0U
+    header = ESC 'L' 'J' versionB flagsU #if(!_STRIP)[namelenU nameB*]
+    proto = lengthU flagsB numparamsB framesizeB numuvB numkgcU numknU numbcU
+            #if(!_STRIP)[sizedbgU #if(sizedbgU)[firstlineU numlineU]]
+            #len(numbcU)bcinsW* #len(numuvB)uvdataH* #len(numkgcU)kgc* #len(numknU)knum*
+            #if(!_STRIP)[#len(sizedbgU)debugB*]
+        kgc  = kgctypeU { ktab | (loU hiU) | (rloU rhiU iloU ihiU) | strB* }
+            ktab = narrayU nhashU karray* khash*
+                karray = ktabk
+                khash  = ktabk ktabk
+                    ktabk = ktabtypeU { intU | (loU hiU) | strB* }
+        knum = intU0 | (loU1 hiU)
 
 B = 8 bit, H = 16 bit, W = 32 bit, U = ULEB128 of W, U0/U1 = ULEB128 of W+1
 
@@ -30,20 +31,20 @@ flagsB = { // proto flag
     #define PROTO_FIXUP_RETURN 0x40  /* Need to fixup emitted returns. */
 }
 kgctypeU = enum {
-  BCDUMP_KGC_CHILD,   // -
-  BCDUMP_KGC_TAB,     // ktab
-  BCDUMP_KGC_I64,     // ffi i64 (loU hiU)
-  BCDUMP_KGC_U64,     // ffi u64 (loU hiU)
-  BCDUMP_KGC_COMPLEX, // ffi complex (rloU rhiU iloU ihiU)
-  >= BCDUMP_KGC_STR   // sizeStr = kgctypeU - BCDUMP_KGC_STR
+    BCDUMP_KGC_CHILD,   // -
+    BCDUMP_KGC_TAB,     // ktab
+    BCDUMP_KGC_I64,     // ffi i64 (loU hiU)
+    BCDUMP_KGC_U64,     // ffi u64 (loU hiU)
+    BCDUMP_KGC_COMPLEX, // ffi complex (rloU rhiU iloU ihiU)
+    >= BCDUMP_KGC_STR   // sizeStr = kgctypeU - BCDUMP_KGC_STR
 }
 ktabtypeU = enum {
-  BCDUMP_KTAB_NIL,   // -
-  BCDUMP_KTAB_FALSE, // -
-  BCDUMP_KTAB_TRUE,  // -
-  BCDUMP_KTAB_INT,   // int32 intU
-  BCDUMP_KTAB_NUM,   // num (loU hiU)
-  >= BCDUMP_KTAB_STR // sizeStr = ktabtypeU - BCDUMP_KTAB_STR
+    BCDUMP_KTAB_NIL,   // -
+    BCDUMP_KTAB_FALSE, // -
+    BCDUMP_KTAB_TRUE,  // -
+    BCDUMP_KTAB_INT,   // int32 intU
+    BCDUMP_KTAB_NUM,   // num (loU hiU)
+    >= BCDUMP_KTAB_STR // sizeStr = ktabtypeU - BCDUMP_KTAB_STR
 }
 
 2.1.0 use -DLUAJIT_ENABLE_GC64 to enabled LJ_GC64 for arm64 , which also disable JIT and enable LJ_FR2, and add BCDUMP_F_FR2 for flagsU.
