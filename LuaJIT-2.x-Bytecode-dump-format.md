@@ -1,5 +1,5 @@
 ```
-dump = header proto+ 0U
+dump = header proto+ 0U // after read a proto, push to state stack
     header = ESC 'L' 'J' versionB flagsU #if(!_STRIP)[namelenU nameB*]
     proto = lengthU flagsB numparamsB framesizeB numuvB numkgcU numknU numbcU
             #if(!_STRIP)[sizedbgU #if(sizedbgU)[firstlineU numlineU]]
@@ -32,7 +32,7 @@ flagsB = { // proto flag
     #define PROTO_FIXUP_RETURN 0x40  /* Need to fixup emitted returns. */
 }
 kgctypeU = enum {
-    BCDUMP_KGC_CHILD,   // -
+    BCDUMP_KGC_CHILD,   // child proto, when read this, pop from state stack
     BCDUMP_KGC_TAB,     // ktab
     BCDUMP_KGC_I64,     // ffi i64 (loU hiU)
     BCDUMP_KGC_U64,     // ffi u64 (loU hiU)
