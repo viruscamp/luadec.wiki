@@ -1,5 +1,5 @@
 ```
-dump = header proto+ 0U // after read a proto, push to state stack
+dump = header proto+ 0U // after read a proto, push it to state stack
     header = ESC 'L' 'J' versionB flagsU #if(!_STRIP)[namelenU nameB*]
     proto = lengthU flagsB numparamsB framesizeB numuvB numkgcU numknU numbcU
             #if(!_STRIP)[sizedbgU #if(sizedbgU)[firstlineU numlineU]]
@@ -11,7 +11,11 @@ dump = header proto+ 0U // after read a proto, push to state stack
                 khash  = ktabk ktabk
                     ktabk = ktabtypeU { intU | (loU hiU) | strB* }
         knum = intU0 | (loU1 hiU)
-        uvdataH = /* Upvalue list. local slot|0x8000 or parent uv idx. */
+        uvdataH = GCproto.uv /* Upvalue list. local slot|0x8000 or parent uv idx. */
+
+GCproto.lineinfo /* Compressed map from bytecode ins. to source line. */ = debugB*
+GCproto.uvinfo   /* Upvalue names. */                                    not exist in bytecode dump
+GCproto.varinfo  /* Names and compressed extents of local variables. */  not exist in bytecode dump
 
 B = 8 bit, H = 16 bit, W = 32 bit, U = ULEB128 of W, U0/U1 = ULEB128 of W+1
 
@@ -22,6 +26,7 @@ flagsU = { // global flag, type is ULE128 but can read as byte, because it's alw
     #define BCDUMP_F_FFI       0x04
     #define BCDUMP_F_FR2       0x08  // new in 2.1.0
 }
+_STRIP = flagsU has BCDUMP_F_STRIP
 flagsB = { // proto flag
     #define PROTO_CHILD        0x01  /* Has child prototypes. */
     #define PROTO_VARARG       0x02  /* Vararg function. */
@@ -32,7 +37,7 @@ flagsB = { // proto flag
     #define PROTO_FIXUP_RETURN 0x40  /* Need to fixup emitted returns. */
 }
 kgctypeU = enum {
-    BCDUMP_KGC_CHILD,   // child proto, when read this, pop from state stack
+    BCDUMP_KGC_CHILD,   // child proto, when read this, pop a proto from state stack
     BCDUMP_KGC_TAB,     // ktab
     BCDUMP_KGC_I64,     // ffi i64 (loU hiU)
     BCDUMP_KGC_U64,     // ffi u64 (loU hiU)
