@@ -13,9 +13,16 @@ dump = header proto+ 0U // after read a proto, push it to state stack
         knum = intU0 | (loU1 hiU)
         uvdataH = GCproto.uv /* Upvalue list. local slot|0x8000 or parent uv idx. */
 
-GCproto.lineinfo /* Compressed map from bytecode ins. to source line. */ = debugB*
-GCproto.uvinfo   /* Upvalue names. */                                    not exist in bytecode dump
-GCproto.varinfo  /* Names and compressed extents of local variables. */  not exist in bytecode dump
+debugB* = lineinfo uvinfo varinfo
+    lineinfo = #(numlineU) { lineB(numlineU <=255) | lineH(numlineU <=65535) | lineW }+
+    uvinfo = #(numuvB) nullEndString+
+    varinfo = var*\0
+        lastpc = 0
+        for (var = { \1 - \6 | nullEndString } n1U [n2U]) {
+            startpc = lastpc + n1U; lastpc = startpc;
+            if (startpc > pc) break;
+            endpc = startpc + n2U;
+        }
 
 B = 8 bit, H = 16 bit, W = 32 bit, U = ULEB128 of W, U0/U1 = ULEB128 of W+1
 
