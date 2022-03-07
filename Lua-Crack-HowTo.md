@@ -21,62 +21,62 @@ hook luaV_execute 可以拿到 Proto* ，想办法用 luaU_dump 导出。luaD_pr
 
     + 1. bad header 改文件头
     ```c
-#define	LUA_SIGNATURE	"\033Lua" // lua.h
-```
+    #define	LUA_SIGNATURE	"\033Lua" // lua.h
+    ```
 
     + 2. bad header 改数据类型
     ```c
-// luaconf.h
-#define LUA_NUMBER_DOUBLE
-#define LUA_NUMBER	double
-```
+    // luaconf.h
+    #define LUA_NUMBER_DOUBLE
+    #define LUA_NUMBER	double
+
     LUA_NUMBER to float  
     LUA_NUMBER_SCAN to "%f"  
     LUA_NUMBER_FMT to "%.7g"  
     l_mathop(x) to (x##f)  
     lua_str2number to use strtof  
-
+    ```
     + 3. bad code OpCode 重定义
     ```c
-// 改有 "ORDER OP" 的地方
-/* grep "ORDER OP" if you change these enums */
-enum OpCode; // lopcodes.h
-const lu_byte luaP_opmodes[]; // lopcodes.c
-const char *const luaP_opnames[]; // lopcodes.c 
-```
+    // 改有 "ORDER OP" 的地方
+    /* grep "ORDER OP" if you change these enums */
+    enum OpCode; // lopcodes.h
+    const lu_byte luaP_opmodes[]; // lopcodes.c
+    const char *const luaP_opnames[]; // lopcodes.c 
+    ```
     http://lua-users.org/wiki/CnumberPatch
 
 * 生成一个被破解程序可以执行的 luac 文件用于对比，分析格式  
     想办法执行下面的代码，编译 allopcodes.lua 并导出， 与标准 lua 编译相同源文件生成的进行对比。
     + 1. 在 C 内导出
     ```c
-lua_State* L = luaL_newstate();
-luaL_loadbuffer or luaL_loadstring or luaL_loadfile
-Closure* c=(Closure*)lua_topointer(L, -1);
-Proto* f = c->l.p;//Closure如果改了偏移会不同
-luaU_dump(L, f, writer, D, 0);//非导出函数
-lua_close(L);
-```
+    lua_State* L = luaL_newstate();
+    luaL_loadbuffer or luaL_loadstring or luaL_loadfile
+    Closure* c=(Closure*)lua_topointer(L, -1);
+    Proto* f = c->l.p;//Closure如果改了偏移会不同
+    luaU_dump(L, f, writer, D, 0);//非导出函数
+    lua_close(L);
+    ```
     + 2. 用 lua 导出到文件或者string  
     ```c
-lua_State* L = luaL_newstate();
-luaopen_string(L);
-luaopen_io(L);
-luaL_dostring or luaL_dofile
-char* str = lua_tostring(L, -1);
-lua_close(L);
-```
+    lua_State* L = luaL_newstate();
+    luaopen_string(L);
+    luaopen_io(L);
+    luaL_dostring or luaL_dofile
+    char* str = lua_tostring(L, -1);
+    lua_close(L);
+    ```
     ```lua
--- luaopen_string 此库必须打开
-allopcodes() allopcodes.lua文件内容 end
-chunk = string.dump(allopcodes)
-if luaopen_io then --如果 io 可用，则可以直接写文件
-  file:write(chunk)
-else
-  output(chunk,to_any_where) --想办法把 chunk 搞出来
-  return chunk
-end
-```
+    -- luaopen_string 此库必须打开
+    allopcodes() allopcodes.lua文件内容 end
+    chunk = string.dump(allopcodes)
+    if luaopen_io then --如果 io 可用，则可以直接写文件
+      file:write(chunk)
+    else
+      output(chunk,to_any_where) --想办法把 chunk 搞出来
+      return chunk
+    end
+    ```
 
 ## 3. 字节码反汇编，阅读
 ## 4. 反编译
